@@ -5,6 +5,7 @@ import EnhancedStepList from '@/components/EnhancedStepList';
 import VPNAffiliateCTA from '@/components/VPNAffiliateCTA';
 
 export const metadata = {
+  alternates: { canonical: "https://subpricing.com/guide/disney-plus" },
   title: 'Get Disney+ Turkey Price: $2.02/mo in 2026 — Step-by-Step VPN Guide',
   description: 'Disney+ Turkey costs $2.02/mo in 2026 — 86% cheaper than the US. Works with VPN. Step-by-step guide to get this price today.',
 };

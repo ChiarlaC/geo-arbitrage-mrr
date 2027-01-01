@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit --incremental false",
+    "prebuild": "node scripts/generate-redirects.mjs",
+    "verify:export": "python scripts/verify_export.py",
+    "check": "npm run build && npm run verify:export"
   },
   "dependencies": {
     "@radix-ui/react-dropdown-menu": "^2.1.16",

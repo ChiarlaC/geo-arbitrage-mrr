@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { priceRoutes } from "@/lib/routes";
 import { notFound } from "next/navigation";
 import { getPrice, loadPricingData } from "@/lib/data";
 import PriceCard from "@/components/PriceCard";
@@ -39,12 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export async function generateStaticParams() {
-  const pricingData = await loadPricingData();
-  
-  return pricingData.map((item) => ({
-    service: item.service.toLowerCase().replace(/\+/g, "-plus").replace(/\s+/g, "-"),
-    country: item.country.toLowerCase(),
-  }));
+  return priceRoutes;
 }
 
 export default async function ServiceCountryPage({ params }: PageProps) {

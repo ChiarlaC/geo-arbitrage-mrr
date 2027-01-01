@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { services, guides } from "@/lib/routes";
 import { loadPricingData } from "@/lib/data";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -10,18 +11,8 @@ interface PageProps {
   }>;
 }
 
-const serviceNames: { [key: string]: string } = {
-  "netflix": "Netflix",
-  "spotify": "Spotify",
-  "youtube-premium": "YouTube Premium",
-  "disney-plus": "Disney Plus",
-  "hbo-max": "HBO Max",
-  "apple-music": "Apple Music",
-};
-
-const serviceHasGuide = new Set([
-  "netflix", "spotify", "youtube-premium", "disney-plus", "tidal", "canva-pro",
-]);
+const serviceNames: Record<string, string> = Object.fromEntries(services.map(s => [s.slug, s.name]));
+const serviceHasGuide = new Set(guides.map(g => g.slug));
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { service } = await params;

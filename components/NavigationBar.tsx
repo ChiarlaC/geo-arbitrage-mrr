@@ -1,154 +1,37 @@
-"use client";
-
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
+import { services, countries, guides } from "@/lib/routes";
+
+type Item = { name: string; slug: string };
+function Menu({ label, items, prefix }: { label: string; items: Item[]; prefix: string }) {
+  return (
+    <details className="relative group">
+      <summary className="cursor-pointer list-none text-sm px-3 py-2 rounded-lg hover:bg-white/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-500">
+        {label} <span aria-hidden="true" className="text-xs">+</span>
+      </summary>
+      <div className="mt-1 md:absolute md:z-50 md:min-w-[210px] rounded-xl bg-white shadow-lg border border-neutral-200 p-2">
+        {items.map(item => (
+          <Link key={item.slug} href={prefix + item.slug} className="block px-3 py-2 text-sm rounded-lg hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-500">
+            {item.name}
+          </Link>
+        ))}
+      </div>
+    </details>
+  );
+}
 
 export default function NavigationBar() {
-  const router = useRouter();
-  const services = [
-    { name: "Netflix", slug: "netflix" },
-    { name: "Spotify", slug: "spotify" },
-    { name: "YouTube Premium", slug: "youtube-premium" },
-    { name: "Disney Plus", slug: "disney-plus" },
-    { name: "Tidal", slug: "tidal" },
-    { name: "Canva Pro", slug: "canva-pro" },
-  ];
-
-  const countries = [
-    { name: "Turkey", slug: "turkey" },
-    { name: "Argentina", slug: "argentina" },
-    { name: "Nigeria", slug: "nigeria" },
-    { name: "Egypt", slug: "egypt" },
-    { name: "Pakistan", slug: "pakistan" },
-    { name: "Philippines", slug: "philippines" },
-    { name: "India", slug: "india" },
-  ];
-
   return (
-    <nav className="glass bg-white/60 backdrop-blur-md border-b border-white/20">
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-center gap-8">
-            <Link href="/" className="text-xl font-display font-semibold tracking-tight">
-              Subpricing
-            </Link>
-            <div className="hidden md:flex gap-4">
-              <Link
-                href="/"
-                className="text-sm hover:bg-white/30 px-4 py-2 rounded-lg transition-colors duration-200"
-              >
-                Dashboard
-              </Link>
-              <DropdownMenu.Root>
-                <DropdownMenu.Trigger className="text-sm hover:bg-white/30 px-4 py-2 rounded-lg transition-colors duration-200 data-[state=open]:bg-white/30">
-                  Services
-                </DropdownMenu.Trigger>
-                <DropdownMenu.Portal>
-                  <DropdownMenu.Content
-                    className="glass bg-white/90 backdrop-blur-xl rounded-xl shadow-lg min-w-[200px] p-2 border border-white/20"
-                    sideOffset={5}
-                  >
-                    {services.map((service) => (
-                      <DropdownMenu.Item
-                        key={service.slug}
-                        className="px-4 py-2 text-sm hover:bg-white/30 rounded-lg cursor-pointer transition-colors duration-200"
-                        onSelect={() => router.push(`/${service.slug}`)}
-                      >
-                        {service.name}
-                      </DropdownMenu.Item>
-                    ))}
-                  </DropdownMenu.Content>
-                </DropdownMenu.Portal>
-              </DropdownMenu.Root>
-              <DropdownMenu.Root>
-                <DropdownMenu.Trigger className="text-sm hover:bg-white/30 px-4 py-2 rounded-lg transition-colors duration-200 data-[state=open]:bg-white/30">
-                  Countries
-                </DropdownMenu.Trigger>
-                <DropdownMenu.Portal>
-                  <DropdownMenu.Content
-                    className="glass bg-white/90 backdrop-blur-xl rounded-xl shadow-lg min-w-[200px] p-2 border border-white/20"
-                    sideOffset={5}
-                  >
-                    {countries.map((country) => (
-                      <DropdownMenu.Item
-                        key={country.slug}
-                        className="px-4 py-2 text-sm hover:bg-white/30 rounded-lg cursor-pointer transition-colors duration-200"
-                        onSelect={() => router.push(`/country/${country.slug}`)}
-                      >
-                        {country.name}
-                      </DropdownMenu.Item>
-                    ))}
-                  </DropdownMenu.Content>
-                </DropdownMenu.Portal>
-              </DropdownMenu.Root>
-              <Link
-                href="/ai-pricing"
-                className="text-sm hover:bg-white/30 px-4 py-2 rounded-lg transition-colors duration-200"
-              >
-                AI Pricing
-              </Link>
-              <DropdownMenu.Root>
-                <DropdownMenu.Trigger className="text-sm hover:bg-white/30 px-4 py-2 rounded-lg transition-colors duration-200 data-[state=open]:bg-white/30">
-                  Guides
-                </DropdownMenu.Trigger>
-                <DropdownMenu.Portal>
-                  <DropdownMenu.Content
-                    className="glass bg-white/90 backdrop-blur-xl rounded-xl shadow-lg min-w-[200px] p-2 border border-white/20"
-                    sideOffset={5}
-                  >
-                    <DropdownMenu.Item 
-                      className="px-4 py-2 text-sm hover:bg-white/30 rounded-lg cursor-pointer transition-colors duration-200"
-                      onSelect={() => router.push("/guide/netflix")}
-                    >
-                      Netflix Guide
-                    </DropdownMenu.Item>
-                    <DropdownMenu.Item 
-                      className="px-4 py-2 text-sm hover:bg-white/30 rounded-lg cursor-pointer transition-colors duration-200"
-                      onSelect={() => router.push("/guide/spotify")}
-                    >
-                      Spotify Guide
-                    </DropdownMenu.Item>
-                    <DropdownMenu.Item 
-                      className="px-4 py-2 text-sm hover:bg-white/30 rounded-lg cursor-pointer transition-colors duration-200"
-                      onSelect={() => router.push("/guide/youtube-premium")}
-                    >
-                      YouTube Premium Guide
-                    </DropdownMenu.Item>
-                    <DropdownMenu.Item 
-                      className="px-4 py-2 text-sm hover:bg-white/30 rounded-lg cursor-pointer transition-colors duration-200"
-                      onSelect={() => router.push("/guide/disney-plus")}
-                    >
-                      Disney+ Guide
-                    </DropdownMenu.Item>
-                    <DropdownMenu.Item 
-                      className="px-4 py-2 text-sm hover:bg-white/30 rounded-lg cursor-pointer transition-colors duration-200"
-                      onSelect={() => router.push("/guide/canva-pro")}
-                    >
-                      Canva Pro Guide
-                    </DropdownMenu.Item>
-                    <DropdownMenu.Item 
-                      className="px-4 py-2 text-sm hover:bg-white/30 rounded-lg cursor-pointer transition-colors duration-200"
-                      onSelect={() => router.push("/guide/tidal")}
-                    >
-                      Tidal Guide
-                    </DropdownMenu.Item>
-                  </DropdownMenu.Content>
-                </DropdownMenu.Portal>
-              </DropdownMenu.Root>
-            </div>
-          </div>
-          <div className="flex gap-4">
-              <a
-                href="https://go.nordvpn.net/aff_c?offer_id=15&aff_id=143797"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary bg-gradient-to-b from-primary-500 to-primary-600 text-white uppercase text-sm px-6 py-2 hover:shadow-xl hover:shadow-primary-500/40"
-            >
-              Get NordVPN
-            </a>
-          </div>
+    <nav aria-label="Main navigation" className="glass bg-white/60 backdrop-blur-md border-b border-white/20 relative z-40">
+      <div className="container mx-auto px-4 py-4 flex flex-wrap items-start md:items-center justify-between gap-3">
+        <Link href="/" className="text-xl font-display font-semibold tracking-tight py-2">Subpricing</Link>
+        <div className="flex flex-wrap items-start gap-1 md:gap-2 w-full md:w-auto order-last md:order-none">
+          <Link href="/" className="text-sm px-3 py-2 rounded-lg hover:bg-white/50">Dashboard</Link>
+          <Menu label="Services" items={services} prefix="/" />
+          <Menu label="Countries" items={countries} prefix="/country/" />
+          <Link href="/ai-pricing" className="text-sm px-3 py-2 rounded-lg hover:bg-white/50">AI Pricing</Link>
+          <Menu label="Guides" items={guides} prefix="/guide/" />
         </div>
+        <a href="https://go.nordvpn.net/aff_c?offer_id=15&aff_id=143797" target="_blank" rel="noopener noreferrer sponsored" className="btn-primary bg-gradient-to-b from-primary-500 to-primary-600 text-white uppercase text-sm px-4 py-2">Get NordVPN</a>
       </div>
     </nav>
   );

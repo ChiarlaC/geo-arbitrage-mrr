@@ -1,0 +1,266 @@
+# Merge these routes into the EXISTING static site config; do not create a new service.
+routes:
+  - type: redirect
+    source: /ai_api_pricing
+    destination: /ai-pricing
+  - type: redirect
+    source: /apple_music_argentina
+    destination: /apple-music/argentina
+  - type: redirect
+    source: /apple_music_brazil
+    destination: /apple-music/brazil
+  - type: redirect
+    source: /apple_music_india
+    destination: /apple-music/india
+  - type: redirect
+    source: /apple_music_poland
+    destination: /apple-music/poland
+  - type: redirect
+    source: /apple_music_turkey
+    destination: /apple-music/turkey
+  - type: redirect
+    source: /apple-music_argentina
+    destination: /apple-music/argentina
+  - type: redirect
+    source: /apple-music_brazil
+    destination: /apple-music/brazil
+  - type: redirect
+    source: /apple-music_india
+    destination: /apple-music/india
+  - type: redirect
+    source: /apple-music_poland
+    destination: /apple-music/poland
+  - type: redirect
+    source: /apple-music_turkey
+    destination: /apple-music/turkey
+  - type: redirect
+    source: /disney_plus_argentina
+    destination: /disney-plus/argentina
+  - type: redirect
+    source: /disney_plus_brazil
+    destination: /disney-plus/brazil
+  - type: redirect
+    source: /disney_plus_colombia
+    destination: /disney-plus/colombia
+  - type: redirect
+    source: /disney_plus_egypt
+    destination: /disney-plus/egypt
+  - type: redirect
+    source: /disney_plus_india
+    destination: /disney-plus/india
+  - type: redirect
+    source: /disney_plus_nigeria
+    destination: /disney-plus/nigeria
+  - type: redirect
+    source: /disney_plus_pakistan
+    destination: /disney-plus/pakistan
+  - type: redirect
+    source: /disney_plus_philippines
+    destination: /disney-plus/philippines
+  - type: redirect
+    source: /disney_plus_poland
+    destination: /disney-plus/poland
+  - type: redirect
+    source: /disney_plus_turkey
+    destination: /disney-plus/turkey
+  - type: redirect
+    source: /disney-plus_argentina
+    destination: /disney-plus/argentina
+  - type: redirect
+    source: /disney-plus_brazil
+    destination: /disney-plus/brazil
+  - type: redirect
+    source: /disney-plus_colombia
+    destination: /disney-plus/colombia
+  - type: redirect
+    source: /disney-plus_egypt
+    destination: /disney-plus/egypt
+  - type: redirect
+    source: /disney-plus_india
+    destination: /disney-plus/india
+  - type: redirect
+    source: /disney-plus_nigeria
+    destination: /disney-plus/nigeria
+  - type: redirect
+    source: /disney-plus_pakistan
+    destination: /disney-plus/pakistan
+  - type: redirect
+    source: /disney-plus_philippines
+    destination: /disney-plus/philippines
+  - type: redirect
+    source: /disney-plus_poland
+    destination: /disney-plus/poland
+  - type: redirect
+    source: /disney-plus_turkey
+    destination: /disney-plus/turkey
+  - type: redirect
+    source: /guide_canva_pro
+    destination: /guide/canva-pro
+  - type: redirect
+    source: /guide_disney_plus
+    destination: /guide/disney-plus
+  - type: redirect
+    source: /guide_netflix
+    destination: /guide/netflix
+  - type: redirect
+    source: /guide_spotify
+    destination: /guide/spotify
+  - type: redirect
+    source: /guide_tidal
+    destination: /guide/tidal
+  - type: redirect
+    source: /guide_youtube_premium
+    destination: /guide/youtube-premium
+  - type: redirect
+    source: /hbo_max_argentina
+    destination: /hbo-max/argentina
+  - type: redirect
+    source: /hbo_max_brazil
+    destination: /hbo-max/brazil
+  - type: redirect
+    source: /hbo_max_colombia
+    destination: /hbo-max/colombia
+  - type: redirect
+    source: /hbo_max_poland
+    destination: /hbo-max/poland
+  - type: redirect
+    source: /hbo_max_turkey
+    destination: /hbo-max/turkey
+  - type: redirect
+    source: /hbo-max_argentina
+    destination: /hbo-max/argentina
+  - type: redirect
+    source: /hbo-max_brazil
+    destination: /hbo-max/brazil
+  - type: redirect
+    source: /hbo-max_colombia
+    destination: /hbo-max/colombia
+  - type: redirect
+    source: /hbo-max_poland
+    destination: /hbo-max/poland
+  - type: redirect
+    source: /hbo-max_turkey
+    destination: /hbo-max/turkey
+  - type: redirect
+    source: /netflix_argentina
+    destination: /netflix/argentina
+  - type: redirect
+    source: /netflix_brazil
+    destination: /netflix/brazil
+  - type: redirect
+    source: /netflix_colombia
+    destination: /netflix/colombia
+  - type: redirect
+    source: /netflix_egypt
+    destination: /netflix/egypt
+  - type: redirect
+    source: /netflix_india
+    destination: /netflix/india
+  - type: redirect
+    source: /netflix_nigeria
+    destination: /netflix/nigeria
+  - type: redirect
+    source: /netflix_pakistan
+    destination: /netflix/pakistan
+  - type: redirect
+    source: /netflix_philippines
+    destination: /netflix/philippines
+  - type: redirect
+    source: /netflix_poland
+    destination: /netflix/poland
+  - type: redirect
+    source: /netflix_turkey
+    destination: /netflix/turkey
+  - type: redirect
+    source: /privacy_policy
+    destination: /privacy
+  - type: redirect
+    source: /spotify_argentina
+    destination: /spotify/argentina
+  - type: redirect
+    source: /spotify_brazil
+    destination: /spotify/brazil
+  - type: redirect
+    source: /spotify_colombia
+    destination: /spotify/colombia
+  - type: redirect
+    source: /spotify_egypt
+    destination: /spotify/egypt
+  - type: redirect
+    source: /spotify_india
+    destination: /spotify/india
+  - type: redirect
+    source: /spotify_nigeria
+    destination: /spotify/nigeria
+  - type: redirect
+    source: /spotify_pakistan
+    destination: /spotify/pakistan
+  - type: redirect
+    source: /spotify_philippines
+    destination: /spotify/philippines
+  - type: redirect
+    source: /spotify_poland
+    destination: /spotify/poland
+  - type: redirect
+    source: /spotify_turkey
+    destination: /spotify/turkey
+  - type: redirect
+    source: /youtube_premium_argentina
+    destination: /youtube-premium/argentina
+  - type: redirect
+    source: /youtube_premium_brazil
+    destination: /youtube-premium/brazil
+  - type: redirect
+    source: /youtube_premium_colombia
+    destination: /youtube-premium/colombia
+  - type: redirect
+    source: /youtube_premium_egypt
+    destination: /youtube-premium/egypt
+  - type: redirect
+    source: /youtube_premium_india
+    destination: /youtube-premium/india
+  - type: redirect
+    source: /youtube_premium_nigeria
+    destination: /youtube-premium/nigeria
+  - type: redirect
+    source: /youtube_premium_pakistan
+    destination: /youtube-premium/pakistan
+  - type: redirect
+    source: /youtube_premium_philippines
+    destination: /youtube-premium/philippines
+  - type: redirect
+    source: /youtube_premium_poland
+    destination: /youtube-premium/poland
+  - type: redirect
+    source: /youtube_premium_turkey
+    destination: /youtube-premium/turkey
+  - type: redirect
+    source: /youtube-premium_argentina
+    destination: /youtube-premium/argentina
+  - type: redirect
+    source: /youtube-premium_brazil
+    destination: /youtube-premium/brazil
+  - type: redirect
+    source: /youtube-premium_colombia
+    destination: /youtube-premium/colombia
+  - type: redirect
+    source: /youtube-premium_egypt
+    destination: /youtube-premium/egypt
+  - type: redirect
+    source: /youtube-premium_india
+    destination: /youtube-premium/india
+  - type: redirect
+    source: /youtube-premium_nigeria
+    destination: /youtube-premium/nigeria
+  - type: redirect
+    source: /youtube-premium_pakistan
+    destination: /youtube-premium/pakistan
+  - type: redirect
+    source: /youtube-premium_philippines
+    destination: /youtube-premium/philippines
+  - type: redirect
+    source: /youtube-premium_poland
+    destination: /youtube-premium/poland
+  - type: redirect
+    source: /youtube-premium_turkey
+    destination: /youtube-premium/turkey

@@ -5,6 +5,7 @@ import EnhancedStepList from '@/components/EnhancedStepList';
 import VPNAffiliateCTA from '@/components/VPNAffiliateCTA';
 
 export const metadata = {
+  alternates: { canonical: "https://subpricing.com/guide/youtube-premium" },
   title: 'YouTube Premium Turkey Price 2026: $1.08/mo — Argentina $0.40, India $0.96',
   description: 'YouTube Premium Turkey $1.08/mo (92% off US). Argentina $0.40/mo (97% off). India $0.96/mo (93% off). Step-by-step VPN guide, verified June 2026.',
 };
