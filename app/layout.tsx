@@ -14,7 +14,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://subpricing.com",
     title: "Cheapest Subscription Prices by Country 2026 — Netflix, Spotify & More",
     description: "Compare Netflix, Spotify, YouTube Premium prices across 10 countries. Turkey from $1/mo, Argentina from $0.40/mo. Save up to 97% vs US price with VPN.",
     siteName: "Subpricing",
@@ -34,9 +33,6 @@ export const metadata: Metadata = {
     images: ["https://subpricing.com/og-image.png"],
     creator: "@subpricing",
   },
-  alternates: {
-    canonical: "https://subpricing.com",
-  },
 };
 
 export default function RootLayout({
@@ -51,7 +47,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#ffffff" />
         <script
           type="application/ld+json"

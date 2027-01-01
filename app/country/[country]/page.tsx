@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { countries, countrySlug } from "@/lib/routes";
 import { loadPricingData } from "@/lib/data";
 import PricingTable from "@/components/PricingTable";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -19,7 +20,7 @@ const formatCountryName = (slug: string) =>
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(" ");
 
-const slugify = (value: string) => value.toLowerCase().replace(/\s+/g, "-");
+const slugify = countrySlug;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const pricingData = await loadPricingData();
@@ -59,12 +60,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export async function generateStaticParams() {
-  const pricingData = await loadPricingData();
-  const countries = Array.from(new Set(pricingData.map((item) => slugify(item.country))));
-
-  return countries.map((country) => ({
-    country,
-  }));
+  return countries.map(({ slug }) => ({ country: slug }));
 }
 
 export default async function CountryPage({ params }: PageProps) {

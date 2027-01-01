@@ -1,6 +1,9 @@
+import { services, countries } from "@/lib/routes";
 import MetricCards from "@/components/MetricCards";
 import PricingTable from "@/components/PricingTable";
 import { loadPricingData } from "@/lib/data";
+
+export const metadata = { alternates: { canonical: "https://subpricing.com" } };
 
 export default async function HomePage() {
   const pricingData = await loadPricingData();
@@ -8,10 +11,10 @@ export default async function HomePage() {
   return (
     <div className="space-y-8">
       <div className="text-center">
-        <h1 className="text-4xl font-display font-bold tracking-tight">Global Subscription Price Tracker</h1>
+        <h1 className="text-4xl font-display font-bold tracking-tight">Subscription Prices by Country 2026</h1>
         <p className="text-neutral-600 mt-4 max-w-2xl mx-auto">
-          Compare subscription prices across 49 countries. Save up to 90% on Netflix, Spotify,
-          YouTube Premium, and more.
+          Netflix, Spotify, YouTube Premium and more across {countries.length} countries.
+          Save up to 97% vs US price with a VPN.
         </p>
       </div>
 
@@ -21,7 +24,7 @@ export default async function HomePage() {
         <div className="mb-6">
           <h2 className="text-2xl font-display font-semibold">Subscription Prices by Country</h2>
           <p className="text-neutral-600 mt-2">
-            Click on column headers to sort. Data updated daily. Scroll to view all data.
+            Click on column headers to sort. Prices may change; confirm current rates with the provider. Scroll to view all data.
           </p>
         </div>
         <PricingTable data={pricingData} />
@@ -34,7 +37,7 @@ export default async function HomePage() {
             <div className="text-5xl font-display font-bold text-primary-500 mb-4">1</div>
             <h4 className="text-lg font-display font-medium mb-3">Compare</h4>
             <p className="text-neutral-600">
-              Browse prices for 6 popular subscription services across 7 countries.
+              Browse prices for {services.length} popular subscription services across {countries.length} countries.
             </p>
           </div>
           <div className="card bg-white/90 backdrop-blur-sm p-6 rounded-xl border border-neutral-200/30 hover:shadow-xl">

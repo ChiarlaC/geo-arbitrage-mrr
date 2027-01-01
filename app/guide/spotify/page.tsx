@@ -6,6 +6,7 @@ import EnhancedStepList from '@/components/EnhancedStepList';
 import VPNAffiliateCTA from '@/components/VPNAffiliateCTA';
 
 export const metadata = {
+  alternates: { canonical: "https://subpricing.com/guide/spotify" },
   title: 'Get Spotify Argentina Price: $0.54/mo in 2026 — Step-by-Step Guide',
   description: 'Spotify Argentina costs $0.54/mo in 2026 — 95% cheaper than the US. Works with gift cards, no VPN needed. Step-by-step guide with 95%+ success rate.',
 };

@@ -1,4 +1,5 @@
 import { PricingData, AiModelData } from './types';
+import { serviceSlug, countrySlug } from './routes';
 
 // Sample data for development
 // In production, this will be replaced by the preprocessed JSON from DeepSeek
@@ -69,20 +70,10 @@ export async function loadAiModelData(): Promise<AiModelData[]> {
   return aiDataJson as AiModelData[];
 }
 
-function slugToService(slug: string): string {
-  return slug
-    .replace(/-plus$/, '+')
-    .replace(/-/g, ' ')
-    .replace(/\b\w/g, (c) => c.toUpperCase())
-    .replace('Youtube', 'YouTube')
-    .replace('Hbo', 'HBO');
-}
-
 export function getPrice(service: string, country: string): PricingData | undefined {
-  const serviceName = slugToService(service);
   return pricingDataJson.subscriptions.find(
     (item: PricingData) =>
-      item.service.toLowerCase() === serviceName.toLowerCase() &&
-      item.country.toLowerCase() === country.toLowerCase()
+      serviceSlug(item.service) === service &&
+      countrySlug(item.country) === country
   );
 }

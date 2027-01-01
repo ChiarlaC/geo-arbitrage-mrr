@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { services, guides } from "@/lib/routes";
 import { loadPricingData } from "@/lib/data";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -10,18 +11,8 @@ interface PageProps {
   }>;
 }
 
-const serviceNames: { [key: string]: string } = {
-  "netflix": "Netflix",
-  "spotify": "Spotify",
-  "youtube-premium": "YouTube Premium",
-  "disney-plus": "Disney Plus",
-  "hbo-max": "HBO Max",
-  "apple-music": "Apple Music",
-};
-
-const serviceHasGuide = new Set([
-  "netflix", "spotify", "youtube-premium", "disney-plus", "tidal", "canva-pro",
-]);
+const serviceNames: Record<string, string> = Object.fromEntries(services.map(s => [s.slug, s.name]));
+const serviceHasGuide = new Set(guides.map(g => g.slug));
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { service } = await params;
@@ -34,8 +25,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const title = `${serviceName} Cheapest Country 2026 — Compare Prices, Save up to 97%`;
-  const description = `Compare ${serviceName} prices across 10 countries. Find the cheapest ${serviceName} subscription in 2026 and save up to 97% vs US price with a VPN.`;
+  const title = `${serviceName} Price by Country 2026 — Turkey, Argentina, India Compared`;
+  const description = `Compare ${serviceName} subscription prices across countries in 2026. Turkey, Argentina, and India offer the cheapest rates — save up to 97% vs US price with a VPN.`;
 
   return {
     title,
@@ -233,16 +224,26 @@ export default async function ServicePage({ params }: PageProps) {
         </div>
       </div>
 
-      {/* Related Guide Link */}
+      {/* Guide CTA */}
       {serviceHasGuide.has(service) && (
-      <div className="text-center">
-        <Link
-          href={`/guide/${service}`}
-          className="inline-flex items-center gap-2 text-primary-500 hover:text-primary-600 font-medium"
-        >
-          📖 Read our complete {serviceName} guide →
-        </Link>
-      </div>
+        <div className="card bg-primary-50/60 backdrop-blur-sm rounded-xl border border-primary-200/60 p-8">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+              <h3 className="text-xl font-display font-semibold mb-2">
+                How to Actually Get This Price
+              </h3>
+              <p className="text-neutral-600">
+                Step-by-step guide: VPN setup, billing address, payment tips — everything you need to subscribe at the cheapest rate.
+              </p>
+            </div>
+            <Link
+              href={`/guide/${service}`}
+              className="shrink-0 btn-primary bg-gradient-to-b from-primary-500 to-primary-600 text-white uppercase text-sm px-8 py-4 hover:shadow-xl hover:shadow-primary-500/40"
+            >
+              Read the Full Guide →
+            </Link>
+          </div>
+        </div>
       )}
     </div>
   );
