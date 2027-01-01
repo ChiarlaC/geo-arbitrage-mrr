@@ -5,8 +5,8 @@ import EnhancedStepList from '@/components/EnhancedStepList';
 import VPNAffiliateCTA from '@/components/VPNAffiliateCTA';
 
 export const metadata = {
-  title: 'YouTube Premium Cheapest Country 2026: Turkey, Argentina & India Price Guide',
-  description: 'Get YouTube Premium for $0.40–$1.08/month. Turkey $1.08/mo, Argentina $0.40/mo, India $0.96/mo. Step-by-step VPN guide, works in 2026. Save 90–97% vs US price.',
+  title: 'YouTube Premium Turkey Price 2026: $1.08/mo — Argentina $0.40, India $0.96',
+  description: 'YouTube Premium Turkey $1.08/mo (92% off US). Argentina $0.40/mo (97% off). India $0.96/mo (93% off). Step-by-step VPN guide, verified June 2026.',
 };
 
 export default function YouTubePremiumGuidePage() {

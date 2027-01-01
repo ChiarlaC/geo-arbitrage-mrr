@@ -6,8 +6,8 @@ import EnhancedStepList from '@/components/EnhancedStepList';
 import VPNAffiliateCTA from '@/components/VPNAffiliateCTA';
 
 export const metadata = {
-  title: 'Get Netflix Turkey Price: $3.36/mo in 2026 — VPN + Gift Card Guide',
-  description: 'Netflix Turkey costs $3.36/mo in 2026 — 78% cheaper than the US. Step-by-step guide: VPN setup + Turkish gift card. 90%+ success rate.',
+  title: 'Netflix Turkey Subscription Price 2026: $3.36/mo — VPN + Gift Card Guide',
+  description: 'Netflix Turkey subscription costs $3.36/mo in 2026 — 78% cheaper than US. Step-by-step guide: VPN setup + Turkish gift card. Works June 2026.',
 };
 
 export default function NetflixGuidePage() {

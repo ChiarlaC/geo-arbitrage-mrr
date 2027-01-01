@@ -8,10 +8,10 @@ export default async function HomePage() {
   return (
     <div className="space-y-8">
       <div className="text-center">
-        <h1 className="text-4xl font-display font-bold tracking-tight">Global Subscription Price Tracker</h1>
+        <h1 className="text-4xl font-display font-bold tracking-tight">Subscription Prices by Country 2026</h1>
         <p className="text-neutral-600 mt-4 max-w-2xl mx-auto">
-          Compare subscription prices across 49 countries. Save up to 90% on Netflix, Spotify,
-          YouTube Premium, and more.
+          Netflix, Spotify, YouTube Premium prices in Turkey, Argentina, India and 46 more countries.
+          Save up to 97% vs US price with a VPN.
         </p>
       </div>
 

@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const title = `Get ${data.service} ${data.country} Price: $${data.priceUSD.toFixed(2)}/mo in 2026 — Save ${data.savingsPercent.toFixed(0)}%`;
-  const description = `${data.service} ${data.country} costs $${data.priceUSD.toFixed(2)}/mo in 2026 — ${data.savingsPercent.toFixed(0)}% cheaper than the US. Works with VPN. Step-by-step guide to get this price today.`;
+  const title = `${data.service} ${data.country} Price 2026: $${data.priceUSD.toFixed(2)}/mo — ${data.savingsPercent.toFixed(0)}% Cheaper Than US`;
+  const description = `${data.service} in ${data.country} costs $${data.priceUSD.toFixed(2)}/mo — ${data.savingsPercent.toFixed(0)}% cheaper than the US price. Updated June 2026. Step-by-step VPN guide to get this price today.`;
 
   const serviceSlug = service;
   const countrySlug = country;
@@ -75,6 +75,21 @@ export default async function ServiceCountryPage({ params }: PageProps) {
           Current pricing for {data.service} in {data.country}. Updated for 2026.
         </p>
       </div>
+
+      {["netflix", "spotify", "youtube-premium", "disney-plus", "tidal", "canva-pro"].includes(service) && (
+        <div className="bg-primary-50/60 border border-primary-200/60 rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <p className="font-semibold text-gray-900">Want the full step-by-step setup guide?</p>
+            <p className="text-gray-600 text-sm mt-1">VPN setup, billing address tips, and payment methods that work — all in one place.</p>
+          </div>
+          <Link
+            href={`/guide/${service}`}
+            className="shrink-0 text-sm font-semibold text-primary-600 border border-primary-400 rounded-lg px-5 py-2.5 hover:bg-primary-50"
+          >
+            Read the Full Guide →
+          </Link>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2">
